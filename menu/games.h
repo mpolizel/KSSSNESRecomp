@@ -102,7 +102,7 @@ static const GameDef g_game = {
 #elif defined(GAME_KSS)
 static const GameDef g_game = {
     "KIRBY SUPER STAR", NULL, "KIRBY SUPER STAR", "Kirby Super Star Recomp",
-    "KirbySuperStarSNESRecomp.exe", "mpolizel/KSSSNESRecomp", "0.1.8", 0x89d0f7dcu,
+    "KirbySuperStarSNESRecomp.exe", "mpolizel/KSSSNESRecomp", "0.1.9", 0x89d0f7dcu,
     2, NULL, NULL, "saves/save.srm",
     NULL, NULL, NULL, NULL, 0, NULL, NULL,
     {232, 104, 160}, {136, 40, 88}, {136, 72, 128},
