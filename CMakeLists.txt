@@ -40,6 +40,7 @@ add_executable(KirbySuperStarSNESRecomp
     ${SNESRECOMP_RUNNER_SOURCES}
     src/main.c
     src/kss_update.c
+    src/kss_achievements.c
     src/host_contract.c
     src/game_rtl.c
     src/gen_stubs.c
@@ -92,6 +93,10 @@ target_compile_definitions(KirbySuperStarSNESRecomp PRIVATE
     SNES_GAME_TITLE="Kirby Super Star"
 )
 snesrecomp_target_sdl(KirbySuperStarSNESRecomp)
+
+# Recomp Achievements (RecompLauncher), src/kss_achievements.c.
+add_subdirectory("${CMAKE_SOURCE_DIR}/ext/rl-achievements/sdk" "${CMAKE_BINARY_DIR}/rl_achievements" EXCLUDE_FROM_ALL)
+target_link_libraries(KirbySuperStarSNESRecomp PRIVATE rl_achievements)
 
 # The desktop host: launcher flow, ROM resolution, config.ini + [KeyMap],
 # window + SDL/OpenGL presenters, audio, gamepads, the save-state browser and

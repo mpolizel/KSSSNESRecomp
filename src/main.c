@@ -44,6 +44,7 @@
 
 #include "config.h"
 #include "kss_update.h"
+#include "kss_achievements.h"
 #include <string.h>
 
 #ifdef RECOMP_LAUNCHER
@@ -177,6 +178,9 @@ static void KssAfterConfig(void)
     KssUpdateCheckOnStart(SNES_GAME_VERSION);
 }
 
+static void KssRomLoaded(const uint8_t *rom, size_t size) { (void)rom; (void)size; KssAchStart(); }
+static void KssAfterFrame(const SnesDesktopHostFrameStats *stats) { (void)stats; KssAchFrame(); }
+
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "Kirby Super Star",
     .window_title        = "Kirby Super Star",
@@ -190,6 +194,9 @@ static const SnesDesktopHostGame kGameHost = {
     .num_players         = 2,
     .shader_supported    = 1,
     .after_config        = KssAfterConfig,
+    .on_rom_loaded       = KssRomLoaded,
+    .after_run_frame     = KssAfterFrame,
+    .on_shutdown         = KssAchStop,
 #ifdef RECOMP_LAUNCHER
     .configure_launcher  = KssConfigureLauncher,
 #endif
